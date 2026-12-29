@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#090b16">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090b16">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4ff">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ochena">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Ochena — Anonymous Chat with Strangers, No Signup</title>
+<meta name="description" content="Ochena is a free anonymous chat: talk to a random stranger by mood, create a private anonymous group link, chat with an AI friend, make voice/video calls, or keep good chats in your own circle with stories. No signup needed to start. অচেনা মানুষের সাথে নাম ছাড়াই চ্যাট করুন — অচেনা চ্যাট, stranger chat, anonymous group, AI বন্ধু/বান্ধবী।">
+<meta name="keywords" content="anonymous chat, stranger chat, random chat, chat with strangers, anonymous group chat, AI friend chat, no signup chat, Bangladesh chat, অচেনা চ্যাট, অচেনা মানুষের সাথে চ্যাট, বেনামি চ্যাট">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ochena-chat.YOUR-SUBDOMAIN.workers.dev/">
+<meta name="google-site-verification" content="YOUR_GOOGLE_SITE_VERIFICATION_TOKEN" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ochena">
+<meta property="og:title" content="Ochena — Anonymous Chat with Strangers, No Signup">
+<meta property="og:description" content="Chat with a random stranger by mood, make an anonymous group link, talk to an AI friend, or make voice/video calls. No name, no signup to start. অচেনা চ্যাট — নাম ছাড়াই কথা বলুন।">
+<meta property="og:url" content="https://ochena-chat.YOUR-SUBDOMAIN.workers.dev/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="bn_BD">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ochena — Anonymous Chat with Strangers, No Signup">
+<meta name="twitter:description" content="Chat with a random stranger by mood, make an anonymous group link, talk to an AI friend, or make voice/video calls. No name, no signup to start.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ochena",
+  "alternateName": "অচেনা",
+  "url": "https://ochena-chat.YOUR-SUBDOMAIN.workers.dev/",
+  "description": "Free anonymous chat with strangers by mood, private anonymous group links, an AI friend, voice/video calls, and a friends circle with stories. No signup needed to start.",
+  "applicationCategory": "SocialNetworkingApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": ["en", "bn"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239275ff'/%3E%3Cstop offset='1' stop-color='%234c8dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='800' fill='white' text-anchor='middle'%3EO%3C/text%3E%3Ctext x='50' y='18' font-size='13' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=20261229-pwa">
+<script src="/theme-init.js?v=20261229-pwa"></script>
+</head>
+<body>
+
+<header class="nav" id="topNav">
+  <a class="brand" href="#" aria-label="Ochena home">
+    <span class="brand-mark" aria-hidden="true">O<span class="brand-star">✦</span></span>
+    <span class="brand-text">Ochena <em>Chat</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#how" data-i18n="navHow">How it works</a>
+    <a href="#safety" data-i18n="navSafety">Safety</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="friendsBtn" type="button" aria-label="Friends">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="badge" id="friendsBadge" hidden>0</span>
+    </button>
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language">EN</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark / light mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="landing">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>
+        <span id="onlineText">Connecting…</span></p>
+      <h1 data-i18n-html="heroTitle">One stranger.<br><span class="grad">One real</span><br>conversation.</h1>
+      <p class="hero-sub" data-i18n="heroSub">No name, no photo, no profile. Just two people and a conversation — deleted the moment it ends.</p>
+      <div class="mood-row" role="group" aria-label="Mood match">
+        <span class="mood-label" data-i18n="moodLabel">আজ মনটা কেমন?</span>
+        <button type="button" class="mood-chip" data-mood="sad"><span data-i18n="moodSad">x</span></button>
+        <button type="button" class="mood-chip" data-mood="adda"><span data-i18n="moodAdda">x</span></button>
+        <button type="button" class="mood-chip" data-mood="fun"><span data-i18n="moodFun">x</span></button>
+        <button type="button" class="mood-chip" data-mood="story"><span data-i18n="moodStory">x</span></button>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" id="startBtn" type="button">
+          <span data-i18n="startChat">Start chatting</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg" id="aiBtn" type="button">
+          <span data-i18n="aiFriend">Chat with AI friend</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg" id="circleBtn" type="button">
+          <span data-i18n="circle">আমার সার্কেল</span>
+        </button>
+        <button class="btn btn-ghost btn-lg" id="groupBtn" type="button">
+          <span data-i18n="createGroup">Create anonymous group</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-lg" id="installBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span data-i18n="installApp">Install app</span>
+        </button>
+      </div>
+      <p class="install-hint" id="installHint" data-i18n="installHintIos" hidden>To install: tap Share, then “Add to Home Screen”.</p>
+      <p class="group-note" data-i18n="groupNote">Or chat with an AI friend who talks like a real person, or make a private group link — in the group, nobody can see who sent which message.</p>
+      <ul class="trust-row">
+        <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="trust1">No signup</span></li>
+        <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="trust2">Voice &amp; video calls</span></li>
+        <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="trust3">Chats deleted when they end</span></li>
+        <li><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="trust4">Adults 18+ only</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone-card">
+        <div class="phone-head">
+          <span class="avatar-ring"><span class="avatar-dot"></span></span>
+          <div>
+            <strong data-i18n="mockName">A stranger</strong>
+            <small id="mockStatus">From Bangladesh</small>
+          </div>
+          <span class="phone-live"><span class="live-dot"></span>Live</span>
+        </div>
+        <div class="phone-ice" id="mockIce">What was the best moment of your day today?</div>
+        <div class="phone-body" id="mockBody"></div>
+        <div class="phone-input"><span data-i18n="mockInput">Say something…</span><span class="send-fake">➤</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2 data-i18n="howTitle">Start in three steps</h2>
+    <p class="section-sub" data-i18n="howSub">No account to create. Talk to someone new in under a minute.</p>
+    <div class="steps">
+      <article class="step-card">
+        <span class="step-num">1</span>
+        <h3 data-i18n="step1T">Agree to the rules</h3>
+        <p data-i18n="step1D">Confirm you are 18+ and choose who to meet — worldwide, or only Bangladesh.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">2</span>
+        <h3 data-i18n="step2T">Meet a stranger</h3>
+        <p data-i18n="step2D">You are paired with someone else who is waiting. You both start from the same question, so the first line is easy.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">3</span>
+        <h3 data-i18n="step3T">Talk, or move on</h3>
+        <p data-i18n="step3D">Enjoying it? Keep talking. Not feeling it? Tap “Next” for someone new. When a chat ends, it is gone.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="safety">
+    <div class="safety-card">
+      <div>
+        <h2 data-i18n="safetyTitle">Safety first</h2>
+        <p class="section-sub left" data-i18n="safetySub">Talking to a stranger can be wonderful when the rules are clear. That is how we built this.</p>
+        <button class="btn btn-primary" id="startBtn2" type="button" data-i18n="startChat">Start chatting</button>
+      </div>
+      <ul class="safety-list">
+        <li><strong data-i18n="safe1T">Personal details are blocked</strong><span data-i18n="safe1D">Phone numbers, emails, links and social handles are stopped automatically before they are sent.</span></li>
+        <li><strong data-i18n="safe2T">Report &amp; block in one tap</strong><span data-i18n="safe2D">See bad behaviour? Report or block. A blocked person will never be matched with you again.</span></li>
+        <li><strong data-i18n="safe3T">No history kept</strong><span data-i18n="safe3D">When you both leave, the chat is deleted from the server. Only reported chats are kept for review.</span></li>
+        <li><strong data-i18n="safe4T">Only a country is shown</strong><span data-i18n="safe4D">If your partner is abroad you see their country. Never a name, city or photo.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true">O<span class="brand-star">✦</span></span>
+    <strong>Ochena</strong>
+  </div>
+  <p data-i18n="footerLine">One stranger. One real conversation. Adults 18+ only.</p>
+  <nav class="footer-links">
+    <button type="button" class="link-btn" data-doc="terms" data-i18n="terms">Terms</button>
+    <button type="button" class="link-btn" data-doc="privacy" data-i18n="privacy">Privacy</button>
+    <a href="#safety" data-i18n="navSafety">Safety</a>
+  </nav>
+</footer>
+
+<!-- Start flow modal -->
+<div class="overlay" id="startOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <button class="modal-x" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 id="startTitle" data-i18n="beforeStart">Before you start</h2>
+    <ul class="rules">
+      <li><span class="rule-dot"></span><span data-i18n="rule1">You must be 18 or older.</span></li>
+      <li><span class="rule-dot"></span><span data-i18n="rule2">Be respectful — no harassment, threats or hate.</span></li>
+      <li><span class="rule-dot"></span><span data-i18n="rule3">No sexual content. Do not send or ask for it.</span></li>
+      <li><span class="rule-dot"></span><span data-i18n="rule4">Do not share phone numbers, social media, addresses or links.</span></li>
+      <li><span class="rule-dot"></span><span data-i18n="rule5">No spam, ads or scams. Report problems instead.</span></li>
+    </ul>
+
+    <p class="group-intro" id="groupIntro" hidden></p>
+    <div id="matchFields">
+    <label class="field-label" for="countrySelect" data-i18n="yourCountry">Which country are you in?</label>
+    <select id="countrySelect" class="select">
+      <option value="BD">Bangladesh</option>
+      <option value="MY">Malaysia</option>
+      <option value="OTHER">Another country</option>
+    </select>
+
+    <span class="field-label" data-i18n="whoMeet">Who do you want to meet?</span>
+    <div class="choice-row" role="radiogroup" aria-label="Partner preference">
+      <button type="button" class="choice is-active" data-pref="world" role="radio" aria-checked="true"><span data-i18n="worldwide">Worldwide</span></button>
+      <button type="button" class="choice" data-pref="bd" role="radio" aria-checked="false"><span data-i18n="onlyBd">Only Bangladesh</span></button>
+    </div>
+    </div>
+
+    <div id="aiFields" hidden>
+    <span class="field-label" data-i18n="aiWho">Who do you want to chat with?</span>
+    <div class="choice-row" role="radiogroup" aria-label="AI friend choice">
+      <button type="button" class="choice is-active" data-persona="female" role="radio" aria-checked="true"><span data-i18n="aiFemale">Female friend</span></button>
+      <button type="button" class="choice" data-persona="male" role="radio" aria-checked="false"><span data-i18n="aiMale">Male friend</span></button>
+    </div>
+    </div>
+
+    <div id="turnstileBox"></div>
+
+    <label class="check-row">
+      <input type="checkbox" id="ageCheck">
+      <span data-i18n="ageAgree">I am 18 or older and I agree to the rules, Terms and Privacy Policy.</span>
+    </label>
+    <p class="form-error" id="startError" role="alert" hidden></p>
+    <button class="btn btn-primary btn-lg btn-block" id="joinBtn" type="button" disabled data-i18n="findStranger">Find a stranger</button>
+  </div>
+</div>
+
+<!-- Searching overlay -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="modal modal-center" role="dialog" aria-modal="true">
+    <div class="search-anim" aria-hidden="true">
+      <span class="orbit-dot od-a"></span><span class="orbit-dot od-b"></span>
+      <span class="search-core">O</span>
+    </div>
+    <h2 data-i18n="searching">Looking for a stranger…</h2>
+    <p class="muted" id="searchSub">Please wait a moment.</p>
+    <button class="btn btn-ghost" id="cancelSearchBtn" type="button" data-i18n="cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- Chat view -->
+<section class="chat-view" id="chatView" hidden aria-label="Chat">
+  <div class="chat-shell">
+    <div class="chat-head">
+      <span class="avatar-ring"><span class="avatar-dot"></span></span>
+      <div class="chat-who">
+        <strong id="partnerTitle">A stranger</strong>
+        <small id="partnerSub"></small>
+      </div>
+      <div class="chat-actions">
+        <button class="icon-btn call-btn" id="voiceCallBtn" type="button" aria-label="Voice call" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+        <button class="icon-btn call-btn" id="videoCallBtn" type="button" aria-label="Video call" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
+        <button class="icon-btn" id="questionBtn" type="button" aria-label="Question card" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h4"/></svg></button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Toggle sound"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+        <button class="icon-btn" id="saveBtn" type="button" aria-label="Save chat as picture"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button>
+        <button class="icon-btn" id="friendBtn" type="button" aria-label="Add friend" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="menu-wrap">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="More options" aria-haspopup="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+          <div class="menu" id="chatMenu" hidden>
+            <button type="button" id="copyLinkBtn" hidden><span data-i18n="copyGroupLink">Copy group link</span></button>
+            <button type="button" id="reportBtn"><span data-i18n="report">Report</span></button>
+            <button type="button" id="blockBtn"><span data-i18n="block">Block</span></button>
+            <button type="button" id="leaveBtn"><span data-i18n="leave">Leave chat</span></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-next" id="nextBtn" type="button" data-i18n="next">Next →</button>
+      </div>
+    </div>
+
+    <div class="group-bar" id="groupBar" hidden>
+      <span class="group-bar-text" id="groupBarText"></span>
+      <span class="group-bar-btns">
+        <button class="btn btn-ghost group-bar-btn" id="copyLinkBtn2" type="button" data-i18n="copyLink">Copy link</button>
+        <button class="btn btn-primary group-bar-btn" id="shareLinkBtn" type="button" data-i18n="shareLink">Share</button>
+      </span>
+    </div>
+
+    <div class="ice-banner" id="iceBanner" hidden>
+      <span class="ice-tag" data-i18n="iceTag">A question for both of you</span>
+      <p id="iceText"></p>
+    </div>
+
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+    <p class="typing-line" id="typingLine" hidden></p>
+
+    <div class="chat-foot">
+      <div class="composer">
+        <textarea id="composer" rows="1" maxlength="1000" aria-label="Message"></textarea>
+        <button class="btn btn-primary send-btn" id="sendBtn" type="button" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <p class="composer-hint" data-i18n="composerHint">Enter to send · never share personal details</p>
+    </div>
+  </div>
+</section>
+
+<!-- Report modal -->
+<div class="overlay" id="reportOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 data-i18n="reportTitle">Why are you reporting?</h2>
+    <p class="muted" data-i18n="reportSub">The chat will end and recent messages will be sent for review. Then we will find you someone new.</p>
+    <div class="report-list">
+      <button type="button" class="report-opt" data-reason="spam"><span data-i18n="repSpam">Spam or scam</span></button>
+      <button type="button" class="report-opt" data-reason="abuse"><span data-i18n="repAbuse">Harassment or abusive language</span></button>
+      <button type="button" class="report-opt" data-reason="underage"><span data-i18n="repUnder">Seems under 18 / unsafe</span></button>
+      <button type="button" class="report-opt" data-reason="bot"><span data-i18n="repBot">Seems like a bot or AI</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Friends drawer -->
+<div class="overlay overlay-side" id="friendsOverlay" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="friendsTitle">
+    <button class="modal-x" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 id="friendsTitle" data-i18n="friendsTitle">Your friends</h2>
+    <p class="muted" data-i18n="friendsSub">After a good chat, you can become friends if you both agree. The list lives only in this browser.</p>
+    <div id="friendsList"></div>
+  </aside>
+</div>
+
+<!-- Terms / Privacy modal -->
+<div class="overlay" id="docOverlay" hidden>
+  <div class="modal modal-doc" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div id="docContent"></div>
+  </div>
+</div>
+
+<!-- Confirm / prompt modal (friend request, invite, etc.) -->
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="modal modal-center" role="dialog" aria-modal="true">
+    <div class="confirm-emoji" id="confirmEmoji" hidden></div>
+    <h2 id="confirmTitle"></h2>
+    <p class="muted" id="confirmText"></p>
+    <div class="confirm-btns">
+      <button class="btn btn-ghost" id="confirmNo" type="button"></button>
+      <button class="btn btn-primary" id="confirmYes" type="button"></button>
+    </div>
+  </div>
+</div>
+
+
+<!-- My Circle: optional account, friends, stories -->
+<div class="overlay overlay-side" id="circleOverlay" hidden>
+  <aside class="drawer drawer-wide app-screen" role="dialog" aria-modal="true" aria-labelledby="circleTitle">
+    <div id="circleAuth" class="auth-card">
+      <button class="icon-btn back-btn" data-close type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="brand-mark auth-mark" aria-hidden="true">O<span class="brand-star">✦</span></span>
+      <h2 id="circleTitle" data-i18n="circle">My Circle</h2>
+      <p class="muted" data-i18n="authNote"></p>
+      <label class="field-label" for="authUsername" data-i18n="username">Username</label>
+      <input id="authUsername" class="text-input" autocomplete="username" maxlength="20" placeholder="your_username">
+      <label class="field-label" for="authDisplay" data-i18n="displayName">Your name</label>
+      <input id="authDisplay" class="text-input" maxlength="40" placeholder="">
+      <label class="field-label" for="authPassword" data-i18n="password">Password</label>
+      <input id="authPassword" class="text-input" type="password" autocomplete="current-password" maxlength="200">
+      <p class="form-error" id="authError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" id="registerBtn" type="button" data-i18n="register">Create account</button>
+      <button class="btn btn-ghost btn-block" id="loginBtn" type="button" data-i18n="login">Log in</button>
+    </div>
+    <div id="circleMain" hidden>
+      <div class="greet-head">
+        <span id="greetAvatar"></span>
+        <div class="grow">
+          <small id="greetLine">Good evening,</small>
+          <strong id="circleMeName"></strong>
+        </div>
+        <button class="icon-btn" id="circleBellBtn" type="button" aria-label="Requests"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge" id="reqBadge" hidden>0</span></button>
+      </div>
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchUsername" maxlength="40" data-i18n-ph="searchPh" placeholder="Search friends">
+      </div>
+      <div id="searchResults" class="list-card" hidden></div>
+      <div class="section-head"><h3 data-i18n="active">Active</h3><small data-i18n="storiesNote">Friends only · 24h</small></div>
+      <div id="storiesRow" class="stories-row"></div>
+      <div class="story-add">
+        <input id="storyText" class="text-input" maxlength="280" data-i18n-ph="storyPlaceholder" placeholder="Write a story…">
+        <label class="icon-btn story-file" id="storyFileLabel" aria-label="Photo or video"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><input id="storyFile" type="file" accept="image/*,video/mp4,video/webm" hidden></label>
+        <button class="btn btn-primary" id="storyPostBtn" type="button" data-i18n="post">Post</button>
+      </div>
+      <div id="requestsWrap" hidden>
+        <div class="section-head"><h3 data-i18n="requests">Friend requests</h3></div>
+        <div id="circleRequests" class="list-card"></div>
+      </div>
+      <div class="section-head"><h3 data-i18n="chats">Chats</h3></div>
+      <div id="circleFriends" class="chat-list"></div>
+      <div id="profileWrap">
+        <div class="section-head profile-head"><h3 data-i18n="navProfile">Profile</h3>
+          <div class="menu-wrap profile-menu-wrap">
+            <button class="icon-btn" id="profileMenuBtn" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+            <div class="menu" id="profileMenu" role="menu" hidden>
+              <button type="button" id="profileSettingsBtn" role="menuitem"><span data-i18n="settings">Settings</span></button>
+              <button type="button" id="profileCallsBtn" role="menuitem"><span data-i18n="callHistory">Call history</span></button>
+              <button type="button" id="logoutBtn" role="menuitem"><span data-i18n="logout">Log out</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="profile-card profile-view">
+          <span id="profileAvatar"></span>
+          <strong id="profileName"></strong>
+          <small id="circleMe"></small>
+          <p id="profileBioView" hidden></p>
+          <div id="profileTags" class="tag-row"></div>
+        </div>
+      </div>
+      <div id="circleChat" class="circle-chat-screen" hidden>
+        <div class="chat-head circle-chat-head">
+          <button class="icon-btn back-btn" id="circleChatBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span id="circleChatAvatar"></span>
+          <div class="chat-who"><strong id="circleChatTitle"></strong><small id="circleChatSub"></small></div>
+          <button class="icon-btn call-btn" id="circleVoiceCallBtn" type="button" aria-label="Voice call"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+          <button class="icon-btn call-btn" id="circleVideoCallBtn" type="button" aria-label="Video call"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
+          <div class="menu-wrap">
+            <button class="icon-btn" id="circleChatMenuBtn" type="button" aria-label="More options"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+            <div class="menu" id="circleChatMenu" hidden>
+              <button type="button" id="circleIceBtn"><span data-i18n="icebreaker">Icebreaker</span></button>
+              <button type="button" id="circleDisappearBtn"><span data-i18n="disappearing">Disappearing messages</span></button>
+              <button type="button" id="circleThemeBtn"><span data-i18n="chatTheme">Chat theme</span></button>
+              <button type="button" id="circleReportBtn"><span data-i18n="report">Report</span></button>
+              <button type="button" id="circleBlockBtn"><span data-i18n="block">Block</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="pinned-bar" id="pinnedBar" hidden><span class="pinned-tag" data-i18n="pinned">Pinned</span><span id="pinnedText" class="grow"></span></div>
+        <div id="circleMessages" class="circle-messages"></div>
+        <p class="typing-line" id="circleTyping" hidden></p>
+        <div class="emoji-tray" id="emojiTray" hidden></div>
+        <div class="reply-bar" id="replyBar" hidden><span id="replyBarText"></span><button class="icon-btn" id="replyCancel" type="button" aria-label="Cancel reply"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        <div class="chat-foot circle-chat-foot">
+          <div class="composer">
+            <label class="icon-btn story-file" id="circleFileLabel" aria-label="Photo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><input id="circleFile" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label>
+            <button class="icon-btn" id="circleEmojiBtn" type="button" aria-label="Emoji and stickers"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></button>
+            <button class="icon-btn" id="circleOnceBtn" type="button" aria-label="View once photo" title="View once"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg><span class="once-badge">1</span></button>
+            <input id="circleInput" class="text-input circle-input" maxlength="1000" data-i18n-ph="msgPlaceholder" placeholder="Type a message…">
+            <button class="icon-btn" id="circleMicBtn" type="button" aria-label="Voice note"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+            <button class="btn btn-primary send-btn" id="circleSendBtn" type="button" aria-label="Send"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Profile settings sheet (opened from the profile ⋯ menu) -->
+<div class="overlay" id="settingsOverlay" hidden>
+  <div class="modal settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="profile-row settings-photo-row">
+      <label class="avatar-edit" id="profileFileLabel" aria-label="Profile photo"><span id="settingsAvatar"></span><span class="avatar-cam">+</span><input id="profileFile" type="file" accept="image/*" hidden></label>
+      <div class="grow"><strong data-i18n="profilePhoto">Profile photo</strong><small data-i18n="profilePhotoNote">Tap the photo to change it</small></div>
+    </div>
+    <label class="field-label" for="profileDisplay" data-i18n="displayName">Your name</label>
+    <input id="profileDisplay" class="text-input" maxlength="40">
+    <label class="field-label" for="profileBio" data-i18n="bio">Bio</label>
+    <input id="profileBio" class="text-input" maxlength="160" data-i18n-ph="bioPh" placeholder="A line about you">
+    <label class="field-label" for="profileCity" data-i18n="city">City (optional)</label>
+    <input id="profileCity" class="text-input" maxlength="40" data-i18n-ph="cityPh" placeholder="e.g. Dhaka">
+    <span class="field-label" data-i18n="interests">Interests</span>
+    <div id="interestChips" class="tag-row"></div>
+    <label class="check-row"><input type="checkbox" id="blurPhotosToggle"> <span data-i18n="blurPhotos">Blur incoming photos until I tap</span></label>
+    <label class="check-row"><input type="checkbox" id="quietToggle"> <span data-i18n="quietHours">Quiet hours 22:00-07:00 (no sounds)</span></label>
+    <label class="field-label" for="profileLang" data-i18n="language">Language</label>
+    <select id="profileLang" class="select">
+      <option value="en">English</option>
+      <option value="bn">বাংলা</option>
+    </select>
+    <button class="btn btn-primary btn-block" id="profileSaveBtn" type="button" data-i18n="saveProfile">Save profile</button>
+    <div class="section-head" id="callHistoryHead"><h3 data-i18n="callHistory">Call history</h3></div>
+    <div id="callHistoryList" class="list-card"></div>
+  </div>
+</div>
+
+<!-- View-once photo viewer -->
+<div class="once-viewer" id="onceViewer" hidden role="dialog" aria-modal="true">
+  <div class="story-view-head">
+    <div class="grow"><strong data-i18n="viewOnce">View once</strong><small data-i18n="viewOnceNote">This photo disappears after viewing</small></div>
+    <button class="icon-btn" id="onceClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="story-view-body"><img id="onceImg" alt=""></div>
+  <p class="once-note" data-i18n="onceLimit">Screenshots cannot be fully blocked on the web — the sender is notified when the browser reports one.</p>
+</div>
+
+<!-- Photo editor: filter + square crop before sending -->
+<div class="overlay" id="photoEditor" hidden>
+  <div class="modal modal-center photo-editor-modal" role="dialog" aria-modal="true">
+    <h2 data-i18n="editPhoto">Edit photo</h2>
+    <img id="photoEditorImg" class="photo-editor-img" alt="">
+    <div class="tag-row" id="photoFilterRow"></div>
+    <label class="check-row"><input type="checkbox" id="photoSquare"> <span data-i18n="squareCrop">Square crop</span></label>
+    <div class="confirm-btns">
+      <button class="btn btn-ghost" id="photoCancelBtn" type="button" data-i18n="cancel">Cancel</button>
+      <button class="btn btn-primary" id="photoSendBtn" type="button" data-i18n="send">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- Story viewer -->
+<div class="story-viewer" id="storyViewer" hidden role="dialog" aria-modal="true">
+  <div class="story-progress"><span id="storyProgressBar"></span></div>
+  <div class="story-view-head">
+    <span id="storyViewAvatar"></span>
+    <div class="grow"><strong id="storyViewName"></strong><small id="storyViewTime"></small></div>
+    <button class="icon-btn" id="storyViewClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="story-view-body" id="storyViewBody"></div>
+  <p class="story-view-text" id="storyViewText"></p>
+  <div class="story-viewers" id="storyViewers" hidden></div>
+  <div class="story-react-row" id="storyReactRow"></div>
+  <div class="story-reply-row" id="storyReplyRow">
+    <input id="storyReplyInput" class="text-input" maxlength="500" data-i18n-ph="replyPh" placeholder="Reply…">
+    <button class="btn btn-primary" id="storyReplyBtn" type="button" data-i18n="send">Send</button>
+  </div>
+</div>
+
+<!-- Anonymous call screen (voice / video, WebRTC peer-to-peer) -->
+<div class="call-overlay" id="callOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="callTitle">
+  <video class="call-remote" id="remoteVideo" autoplay playsinline hidden></video>
+  <div class="call-placeholder" id="callPlaceholder">
+    <span class="call-avatar" aria-hidden="true">O</span>
+    <h2 id="callTitle">Stranger</h2>
+    <p class="call-status" id="callStatus"></p>
+    <p class="call-timer" id="callTimer" hidden>00:00</p>
+  </div>
+  <video class="call-local" id="localVideo" autoplay playsinline muted hidden></video>
+  <p class="call-hint" id="callHint"></p>
+  <div class="call-controls" id="callControls">
+    <button class="call-ctl" id="callMuteBtn" type="button" aria-label="Mute microphone" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+    <button class="call-ctl" id="callCamBtn" type="button" aria-label="Toggle camera" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button>
+    <button class="call-ctl call-decline" id="callDeclineBtn" type="button" aria-label="Decline call" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+    <button class="call-ctl call-accept" id="callAcceptBtn" type="button" aria-label="Accept call" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+    <button class="call-ctl call-end" id="callEndBtn" type="button" aria-label="End call" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="App">
+  <button type="button" class="bnav-item is-active" data-nav="home"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="navHome">Home</span></button>
+  <button type="button" class="bnav-item" data-nav="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="navSearch">Search</span></button>
+  <button type="button" class="bnav-item" data-nav="chat"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="navChat">Chat</span></button>
+  <button type="button" class="bnav-item" data-nav="profile"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg><span data-i18n="navProfile">Profile</span></button>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/app.js?v=20261229-pwa"></script>
+</body>
+</html>
