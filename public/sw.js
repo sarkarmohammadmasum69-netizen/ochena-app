@@ -3,11 +3,11 @@
    Caches static assets (CSS/JS/icons/manifest) so the installed app opens
    fast. NEVER caches API, /config, /health or any chat data: those always
    go to the network. HTML is network-first so updates arrive immediately. */
-const CACHE = 'ochena-shell-v1-20261229';
+const CACHE = 'ochena-shell-v2-20261229';
 const SHELL = [
-  '/style.css?v=20261229-pwa',
-  '/app.js?v=20261229-pwa',
-  '/theme-init.js?v=20261229-pwa',
+  '/style.css?v=20261229-pwa2',
+  '/app.js?v=20261229-pwa2',
+  '/theme-init.js?v=20261229-pwa2',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

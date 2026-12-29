@@ -157,6 +157,8 @@ async function main() {
     const swRes = await fetch(`http://127.0.0.1:${PORT}/sw.js`);
     const swText = await swRes.text();
     check('service worker served, shell-only cache', swRes.status === 200 && swText.includes('ochena-shell') && swText.includes("startsWith('/api/')"));
+    const pwaAppJs = await (await fetch(`http://127.0.0.1:${PORT}/app.js`)).text();
+    check('install button always shown + manual Chrome steps', pwaAppJs.includes('installHintChrome') && pwaAppJs.includes('btn.hidden = false; // always tappable'));
 
     // --- two clients match and chat ---
     const a = new Client('A'); const b = new Client('B');
@@ -304,7 +306,7 @@ async function main() {
     check('voice note playback + SVG icons + menu above bubbles', appJs.includes('dataUrlToBlobUrl') && appJs.includes("icon('play'") && !appJs.includes("'⏸'") && !html.includes('😊</button>') && !html.includes('①</button>') && styleCss.includes('.chat-head{position:relative;z-index:30}') && styleCss.includes('.menu{z-index:40'));
     check('photo pick copies bytes before clearing input + accept image/* + preview Send above nav', appJs.includes('copyPickedFile') && appJs.includes('handleCirclePick') && html.includes('id="circleFile" type="file" accept="image/*"') && styleCss.includes('#photoEditor{z-index:120}') && appJs.includes('Photo could not be sent'));
     check('modal above bottom nav + photo shrink + turnstile retry', styleCss.includes('.overlay{position:fixed;inset:0;z-index:85') && styleCss.includes('body:has(.overlay:not([hidden])) .bottom-nav') && appJs.includes('420000') && appJs.includes('error-callback') && appJs.includes('!humanToken'));
-    check('cache-bust + native circle picker direct-send', homeHtml.includes('/app.js?v=20261229-pwa') && homeHtml.includes('/style.css?v=20261229-pwa') && appJs.includes('circleFileChanged') && appJs.includes('Photo received, sending') && !appJs.includes("bindFreshPicker('circleFileLabel'"));
+    check('cache-bust + native circle picker direct-send', homeHtml.includes('/app.js?v=20261229-pwa2') && homeHtml.includes('/style.css?v=20261229-pwa2') && appJs.includes('circleFileChanged') && appJs.includes('Photo received, sending') && !appJs.includes("bindFreshPicker('circleFileLabel'"));
 
     const p = new Client('P'); const q = new Client('Q'); const r = new Client('R');
     await p.connect(); await q.connect(); await r.connect();

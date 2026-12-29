@@ -102,6 +102,7 @@ const I18N = {
     createGroup: 'অ্যানোনিমাস গ্রুপ তৈরি করো',
     installApp: 'অ্যাপ ইনস্টল করো',
     installHintIos: 'ইনস্টল করতে Share চাপো, তারপর “Add to Home Screen” বেছে নাও।',
+    installHintChrome: 'ইনস্টল করতে Chrome-এর উপরের ⋮ মেনু চাপো, তারপর “Install app” বা “Add to Home screen” বেছে নাও।',
     aiFriend: 'AI বন্ধুর সাথে চ্যাট', aiWho: 'কার সাথে চ্যাট করতে চাও?',
     aiFemale: 'বান্ধবী', aiMale: 'বন্ধু',
     groupNote: 'অথবা AI বন্ধুর সাথে চ্যাট করো — সাধারণ মানুষের মতোই কথা বলবে। কিংবা প্রাইভেট গ্রুপ লিংক বানাও, গ্রুপে কে কোন মেসেজ পাঠাল কেউ দেখতে পাবে না।',
@@ -163,6 +164,7 @@ const I18N = {
     createGroup: 'Create anonymous group',
     installApp: 'Install app',
     installHintIos: 'To install: tap Share, then “Add to Home Screen”.',
+    installHintChrome: 'To install: tap Chrome’s ⋮ menu at the top, then choose “Install app” or “Add to Home screen”.',
     aiFriend: 'Chat with AI friend', aiWho: 'Who do you want to chat with?',
     aiFemale: 'Female friend', aiMale: 'Male friend',
     groupNote: 'Or chat with an AI friend who talks like a real person, or make a private group link — in the group, nobody can see who sent which message.',
@@ -3322,9 +3324,12 @@ $('photoSendBtn').addEventListener('click', async () => {
 
 /* ---------- PWA: installable app ----------
    Service worker caches only the static shell (see /sw.js); chat/API
-   traffic always goes to the network. Install button appears only when
-   the browser offers a prompt (Chrome/Android) and hides once installed.
-   iOS Safari has no prompt, so it gets a short Add to Home Screen hint. */
+   traffic always goes to the network. The Install button is always shown
+   (except once installed / on iOS Safari): Chrome does not always fire
+   beforeinstallprompt promptly, so hiding the button until then left
+   users with nothing to tap. With a captured prompt the tap opens the
+   native install dialog; without one it shows the manual Chrome-menu
+   steps. iOS Safari has no prompt, so it gets the Add to Home Screen hint. */
 (function initPwa() {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const btn = $('installBtn');
@@ -3339,6 +3344,23 @@ $('photoSendBtn').addEventListener('click', async () => {
 
   if (standalone) return; // already installed — no button, no hint
 
+  const ua = navigator.userAgent || '';
+  const isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+
+  function showHint(key) {
+    if (!hint) return;
+    hint.dataset.i18n = key;
+    hint.textContent = t(key);
+    hint.hidden = false;
+  }
+
+  if (isIos && isSafari) {
+    showHint('installHintIos');
+  } else if (btn) {
+    btn.hidden = false; // always tappable; prompt may arrive later
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
@@ -3352,17 +3374,21 @@ $('photoSendBtn').addEventListener('click', async () => {
   });
   if (btn) {
     btn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch { /* dismissed */ }
-      deferredPrompt = null;
-      btn.hidden = true;
+      if (!deferredPrompt) {
+        // Chrome has not offered its prompt (yet) — manual steps instead.
+        showHint('installHintChrome');
+        return;
+      }
+      const promptEvent = deferredPrompt;
+      deferredPrompt = null; // a prompt event can only be used once
+      promptEvent.prompt();
+      let outcome = null;
+      try { outcome = (await promptEvent.userChoice).outcome; } catch { /* dismissed */ }
+      if (outcome === 'accepted') {
+        btn.hidden = true;
+        if (hint) hint.hidden = true;
+      }
+      // Dismissed: keep the button — next tap shows the manual steps.
     });
   }
-
-  // iOS Safari: no beforeinstallprompt — show the manual hint instead.
-  const ua = navigator.userAgent || '';
-  const isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
-  if (isIos && isSafari && hint) hint.hidden = false;
 })();
